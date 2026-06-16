@@ -1,6 +1,7 @@
 package com.app.entity
 
 import jakarta.persistence.*
+import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.security.core.authority.SimpleGrantedAuthority
 import org.springframework.security.core.userdetails.UserDetails
 import java.time.LocalDateTime
@@ -57,6 +58,9 @@ class User(
     fun updatePassword(encodedPassword: String) {
         password = encodedPassword
     }
+
+    fun matchesPassword(rawPassword: String, encoder: PasswordEncoder): Boolean =
+        encoder.matches(rawPassword, password)
 
     @PreUpdate
     fun onUpdate() {

@@ -65,7 +65,7 @@ class AuthService(
         val user = userRepository.findById(userId)
             .orElseThrow { throw BadRequestException("User not found") }
 
-        if (!passwordEncoder.matches(request.currentPassword, user.password)) {
+        if (!user.matchesPassword(request.currentPassword, passwordEncoder)) {
             throw BadRequestException("Current password is incorrect")
         }
 

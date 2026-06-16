@@ -71,7 +71,8 @@ class UserController(
         @AuthenticationPrincipal userDetails: UserDetails,
         @Valid @RequestBody request: UpdateUserRequest,
     ): ResponseEntity<UserResponse> {
-        val userId = (userDetails as com.app.entity.User).id
+        val userId = (userDetails as? com.app.entity.User)?.id
+            ?: throw com.app.exception.BadRequestException("Invalid user session")
         val safeRequest = request.copy(role = null)
         return ResponseEntity.ok(userService.update(userId, safeRequest))
     }

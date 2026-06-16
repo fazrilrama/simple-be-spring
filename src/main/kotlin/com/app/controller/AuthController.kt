@@ -38,7 +38,8 @@ class AuthController(
         @Valid @RequestBody request: ChangePasswordRequest,
         @AuthenticationPrincipal userDetails: UserDetails,
     ): ResponseEntity<Map<String, String>> {
-        val userId = (userDetails as com.app.entity.User).id
+        val userId = (userDetails as? com.app.entity.User)?.id
+            ?: throw com.app.exception.BadRequestException("Invalid user session")
         authService.changePassword(userId, request)
         return ResponseEntity.ok(mapOf("message" to "Password changed successfully"))
     }

@@ -15,10 +15,6 @@ interface UserRepository : JpaRepository<User, Long> {
 
     fun existsByEmail(email: String): Boolean
 
-    fun findAllByRole(role: Role, pageable: Pageable): Page<User>
-
-    fun findAllByIsActive(isActive: Boolean, pageable: Pageable): Page<User>
-
     @Query("""
         SELECT u FROM User u 
         WHERE (:search IS NULL OR LOWER(u.name) LIKE LOWER(CONCAT('%', :search, '%'))
